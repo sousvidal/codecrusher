@@ -5,7 +5,7 @@ import type {
   ChatCompletionRequest,
   ChatCompletionResponse,
   Message,
-} from './types.js';
+} from './types';
 
 export interface CompletionResult {
   message: AssistantMessage;

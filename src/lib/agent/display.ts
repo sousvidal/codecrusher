@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import type { ToolCall } from './types.js';
+import type { ToolCall } from './types';
 
 const MAX_TOOL_RESULT_LINES = 30;
 

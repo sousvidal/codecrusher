@@ -1,7 +1,7 @@
 import { Command } from 'commander';
-import { runAgentLoop } from '../../lib/agent/loop.js';
-import { loadConfig } from '../../lib/loadConfig.js';
-import type { AgentConfig } from '../../lib/agent/types.js';
+import { runAgentLoop } from '../../lib/agent/loop';
+import { loadConfig } from '../../lib/loadConfig';
+import type { AgentConfig } from '../../lib/agent/types';
 
 export default new Command('agent')
   .description('Start an interactive AI agent loop powered by OpenRouter')

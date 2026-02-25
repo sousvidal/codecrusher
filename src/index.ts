@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { loadCommands } from './lib/loadCommands.js';
+import { loadCommands } from './lib/loadCommands';
 
 const program = new Command().name('codecrusher').description('A CLI tool').version('0.1.0');
 

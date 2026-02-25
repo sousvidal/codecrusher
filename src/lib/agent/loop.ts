@@ -1,9 +1,9 @@
 import readline from 'readline/promises';
 import { stdin as input, stdout as output } from 'process';
 import chalk from 'chalk';
-import { chatCompletion } from './client.js';
-import { loadTools } from './tools/loadTools.js';
-import { toApiTool } from './tools/types.js';
+import { chatCompletion } from './client';
+import { loadTools } from './tools/loadTools';
+import { toApiTool } from './tools/types';
 import {
   printAssistantReply,
   printError,
@@ -13,9 +13,9 @@ import {
   printToolCall,
   printToolResult,
   printWelcome,
-} from './display.js';
-import type { AgentConfig, Message, ToolMessage } from './types.js';
-import { SYSTEM_PROMPT } from './systemPrompt.js';
+} from './display';
+import type { AgentConfig, Message, ToolMessage } from './types';
+import { SYSTEM_PROMPT } from './systemPrompt';
 
 export async function runAgentLoop(config: AgentConfig): Promise<void> {
   const tools = await loadTools();
