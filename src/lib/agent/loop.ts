@@ -15,9 +15,7 @@ import {
   printWelcome,
 } from './display.js';
 import type { AgentConfig, Message, ToolMessage } from './types.js';
-
-const DEFAULT_SYSTEM_PROMPT =
-  'You are a helpful coding assistant. You have access to file system tools to read files, search code, and list directories. Use them when needed to answer questions accurately.';
+import { SYSTEM_PROMPT } from './systemPrompt.js';
 
 export async function runAgentLoop(config: AgentConfig): Promise<void> {
   const tools = await loadTools();
@@ -27,7 +25,7 @@ export async function runAgentLoop(config: AgentConfig): Promise<void> {
   printInfo(`tools: ${Array.from(tools.keys()).join(', ')}`);
 
   const rl = readline.createInterface({ input, output });
-  const systemPrompt = config.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
+  const systemPrompt = config.systemPrompt ?? SYSTEM_PROMPT;
   const conversationHistory: Message[] = [];
 
   // Handle Ctrl+C gracefully
