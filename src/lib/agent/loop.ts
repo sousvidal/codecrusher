@@ -87,42 +87,44 @@ export async function runAgentLoop(config: AgentConfig): Promise<void> {
 
       // There are tool calls -- execute each one
       messages.push(message);
+      conversationHistory.push(message);
 
-      const toolResultMessages: ToolMessage[] = [];
+      const toolResultMessages: ToolMessage[] = await Promise.all(
+        message.tool_calls.map(async (toolCall) => {
+          printToolCall(toolCall);
 
-      for (const toolCall of message.tool_calls) {
-        printToolCall(toolCall);
+          const toolDef = tools.get(toolCall.function.name);
+          let toolResult: string;
 
-        const toolDef = tools.get(toolCall.function.name);
-        let toolResult: string;
+          if (!toolDef) {
+            toolResult = `Error: unknown tool "${toolCall.function.name}"`;
+          } else {
+            let parsedArgs: Record<string, unknown>;
+            try {
+              parsedArgs = JSON.parse(toolCall.function.arguments) as Record<string, unknown>;
+            } catch {
+              parsedArgs = {};
+            }
 
-        if (!toolDef) {
-          toolResult = `Error: unknown tool "${toolCall.function.name}"`;
-        } else {
-          let parsedArgs: Record<string, unknown>;
-          try {
-            parsedArgs = JSON.parse(toolCall.function.arguments) as Record<string, unknown>;
-          } catch {
-            parsedArgs = {};
+            try {
+              toolResult = await toolDef.execute(parsedArgs);
+            } catch (err) {
+              toolResult = `Error executing tool: ${err instanceof Error ? err.message : String(err)}`;
+            }
           }
 
-          try {
-            toolResult = await toolDef.execute(parsedArgs);
-          } catch (err) {
-            toolResult = `Error executing tool: ${err instanceof Error ? err.message : String(err)}`;
-          }
-        }
+          printToolResult(toolCall.function.name, toolResult);
 
-        printToolResult(toolCall.function.name, toolResult);
-
-        toolResultMessages.push({
-          role: 'tool',
-          tool_call_id: toolCall.id,
-          content: toolResult,
-        });
-      }
+          return {
+            role: 'tool' as const,
+            tool_call_id: toolCall.id,
+            content: toolResult,
+          };
+        }),
+      );
 
       messages.push(...toolResultMessages);
+      conversationHistory.push(...toolResultMessages);
     }
   }
 
